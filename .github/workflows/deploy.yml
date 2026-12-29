@@ -19,6 +19,7 @@ on:
 permissions:
   contents: read
   id-token: write # necesario para pedir el token OIDC
+  packages: read # design system @vrojas1015/vrb en GitHub Packages
 
 jobs:
   deploy:

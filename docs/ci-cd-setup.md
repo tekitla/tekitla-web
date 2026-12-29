@@ -105,3 +105,18 @@ paso 1 coincida exactamente con la ruta del repo.
 
 `npm run deploy:qa` / `npm run deploy:prod` usan tus credenciales locales
 (`npx firebase-tools@15 login`). El canal normal es el CI.
+
+## Paquetes privados (design system vrb)
+
+`npm ci` instala `@vrojas1015/vrb` desde GitHub Packages. `.npmrc` (versionado, sin
+token) apunta el scope `@vrojas1015` a `npm.pkg.github.com` y lee el token de
+`NODE_AUTH_TOKEN`; el CI lo llena con `NPM_TOKEN`:
+
+1. Crear un token **clásico** de GitHub con scope `read:packages` (idealmente de una
+   cuenta de servicio con acceso al paquete, no personal).
+2. *Settings › Secrets and variables › Actions › Secrets* → `NPM_TOKEN`. Sin él, los
+   workflows intentan con el `GITHUB_TOKEN` (`packages: read`), que sólo alcanza si el
+   paquete le dio acceso a este repo (*Package settings › Manage Actions access*); el
+   `GITHUB_TOKEN` de un repo de otra cuenta u organización no puede leerlo.
+3. En local: `NODE_AUTH_TOKEN=$(gh auth token) npm ci` (el token de `gh` necesita
+   `read:packages`: `gh auth refresh -s read:packages`).

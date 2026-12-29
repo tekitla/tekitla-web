@@ -1,5 +1,5 @@
 # Generado por Copier: NO editar a mano. Sirve para `copier update`.
-_commit: v0.3.0
+_commit: v0.6.0
 _src_path: gh:dev-plantillas/template-angular-app
 api_base_url_prod: https://api.tekitla.victorrb1015.com
 api_base_url_qa: https://api-qa.tekitla.victorrb1015.com
@@ -13,4 +13,5 @@ dueño: '@vrojas1015'
 firebase_project_prod: tekitla-app
 firebase_project_qa: tekitla-app
 i18n: true
+tracker_mcp: false
 use_firebase_auth: true
