@@ -12,6 +12,10 @@ npm install
 npm start            # http://localhost:4200 contra el gateway local (http://localhost:8080)
 ```
 
+Usa el design system **vrb** (`@vrojas1015/vrb`, paquete privado de GitHub Packages):
+`.npmrc` lee el token de `NODE_AUTH_TOKEN` y el CI usa el secret
+`NPM_TOKEN` (ver `docs/ci-cd-setup.md`).
+
 ## Scripts
 
 | Script | Qué hace |
@@ -46,6 +50,6 @@ Setup en [docs/ci-cd-setup.md](docs/ci-cd-setup.md).
 
 ## Más
 
-- Convenciones y estructura: [CLAUDE.md](CLAUDE.md)
+- Convenciones y estructura: [AGENTS.md](AGENTS.md)
 - Estilos: [docs/estilos-bem.md](docs/estilos-bem.md)
 - Actualizar desde la plantilla: `copier update` (requiere el repo limpio).
